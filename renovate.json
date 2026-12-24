@@ -5,6 +5,27 @@
     "docker:pinDigests",
     "helpers:pinGitHubActionDigests"
   ],
+  "automerge": true,
+  "automergeType": "pr",
+  "platformAutomerge": false,
+  "minimumReleaseAge": "3 days",
+  "minimumReleaseAgeBehaviour": "timestamp-required",
+  "internalChecksFilter": "strict",
+  "packageRules": [
+    {
+      "description": "Renovate cannot age a pin, so it would stay pending forever",
+      "matchUpdateTypes": ["pin"],
+      "minimumReleaseAge": null,
+      "prBodyNotes": ["This update has no 3 day cooldown: Renovate cannot age it."]
+    },
+    {
+      "description": "Renovate cannot age a replacement, and it switches to another package, so a person merges it",
+      "matchUpdateTypes": ["replacement"],
+      "minimumReleaseAge": null,
+      "automerge": false,
+      "prBodyNotes": ["This update has no 3 day cooldown: Renovate cannot age it. Review and merge it by hand."]
+    }
+  ],
   "customManagers": [
     {
       "customType": "regex",

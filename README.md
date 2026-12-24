@@ -6,7 +6,7 @@ A small job image for CI runners that run GitHub or Forgejo Actions jobs in a co
 
 ## Tools
 
-- Node.js 24 and npm
+- Node.js (an LTS release) and npm
 - Docker CLI and buildx (no daemon)
 - Python 3 (no pip)
 - bzip2, ca-certificates, curl, file, git, jq, make, openssh-client, openssl, patch, procps, sudo, unzip, xz, zip, zstd
@@ -19,6 +19,8 @@ Left out on purpose: gcc, pip and Docker Compose. Install them in the job that n
 - `YYYYMMDD-N`: build date and workflow run number.
 
 The image is rebuilt on every push to `main` and once a week, to pick up security updates.
+
+Renovate updates the pinned versions. It merges its own pull requests when CI passes, 3 days after a release.
 
 ## Pin by digest
 
