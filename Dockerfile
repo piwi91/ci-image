@@ -6,11 +6,12 @@ LABEL org.opencontainers.image.source="https://github.com/piwi91/ci-image" \
       org.opencontainers.image.description="Small job image for act-based GitHub and Forgejo Actions runners" \
       org.opencontainers.image.licenses="MIT"
 
+# libatomic1: the official Node.js 26 binaries, as actions/setup-node installs them, need it.
 # Versions stay open so every rebuild picks up security updates.
 # hadolint ignore=DL3008
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
-      bzip2 ca-certificates curl file git jq make openssh-client openssl patch \
+      bzip2 ca-certificates curl file git jq libatomic1 make openssh-client openssl patch \
       procps python3 sudo unzip xz-utils zip zstd \
  && rm -rf /var/lib/apt/lists/*
 

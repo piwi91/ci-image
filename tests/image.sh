@@ -31,6 +31,7 @@ check git 'git init -q src
 check "curl and CA certificates" 'curl -fsS -o /dev/null --retry 3 https://github.com'
 check node '[ "$(node -e "console.log(6 * 7)")" = 42 ]'
 check npm 'npm --version'
+check libatomic1 'ldconfig -p | grep -F libatomic.so.1'
 check python3 'python3 -c "import json, ssl; print(json.dumps({}))"'
 check jq 'echo "{\"a\": 1}" | jq -e ".a == 1"'
 check make 'printf "all:\n\t@echo built\n" | make -f - | grep built'
