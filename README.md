@@ -18,6 +18,8 @@ Left out on purpose: gcc, pip and Docker Compose. Install them in the job that n
 - `latest`: the newest build.
 - `YYYYMMDD-N`: build date and workflow run number.
 
+Each published build has a GitHub release, named after its date tag, with the image digest. Use the release date to wait a while before you update.
+
 The image is rebuilt on every push to `main` and once a week, to pick up security updates.
 
 Renovate updates the pinned versions. It merges its own pull requests when CI passes, 3 days after a release.
@@ -40,6 +42,7 @@ Then use `ghcr.io/piwi91/ci-image:latest@sha256:<digest>`.
 | `make test` | Build the image and test it |
 | `make login` | Log in to ghcr.io with `GITHUB_TOKEN` and `GITHUB_ACTOR` |
 | `make push TAG=...` | Push the tested image as `TAG` and `latest` |
+| `make release TAG=...` | Create the GitHub release for a pushed `TAG` |
 | `make hooks` | Run `make check` before every `git push` |
 
 ## License
